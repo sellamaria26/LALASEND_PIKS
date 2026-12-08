@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Pengiriman | LALA SEND</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-ink" data-protected="true">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+  <div class="mx-auto flex min-h-[72px] w-[92%] max-w-6xl items-center justify-between gap-3">
+    <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-head text-xl font-extrabold tracking-tight text-primary">
+      <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-base text-white">LS</span>
+      <span>LALA<span class="text-navy">SEND.</span></span>
+    </a>
+
+    <div id="desktopMenu" class="hidden items-center gap-6 md:flex">
+      <a href="index.html" class="text-sm font-bold text-navy hover:text-primary">Beranda</a>
+      <a href="index.html#partner" class="text-sm font-bold text-navy hover:text-primary">Tentang</a>
+
+      <details class="relative">
+        <summary class="cursor-pointer list-none text-sm font-bold text-navy hover:text-primary">
+          Layanan <span class="ml-1 text-primary">⌄</span>
+        </summary>
+        <div class="absolute -left-4 top-10 grid min-w-[200px] gap-1 rounded-xl border border-line bg-white p-2 shadow-xl">
+          <a href="index.html#kendaraan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Pilihan Kendaraan</a>
+          <a href="index.html#barang" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Jenis Barang</a>
+          <a href="index.html#layanan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Jenis Layanan</a>
+          <a href="index.html#panduan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Panduan</a>
+          <a href="index.html#faq" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">FAQ</a>
+          <a href="pesanan.html#riwayat" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Riwayat Pesanan</a>
+        </div>
+      </details>
+
+      <a href="pengiriman.html" class="whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-dark">
+        Buat Pengiriman
+      </a>
+      <a id="authLink" href="login.html" class="text-sm font-bold text-navy hover:text-primary">Masuk</a>
+    </div>
+
+    <button id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false"
+      class="flex h-10 w-10 shrink-0 flex-col justify-center gap-1.5 rounded-lg bg-pale p-2 md:hidden">
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden border-t border-line bg-white px-5 pb-5 pt-3 text-sm font-bold text-navy md:hidden">
+    <a href="index.html" class="block py-2.5">Beranda</a>
+    <a href="index.html#partner" class="block py-2.5">Tentang Kami</a>
+
+    <details>
+      <summary class="cursor-pointer list-none py-2.5 font-extrabold">Layanan</summary>
+      <a href="index.html#kendaraan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Pilihan Kendaraan</a>
+      <a href="index.html#barang" class="block px-3.5 py-2 text-sm font-semibold text-navy">Jenis Barang</a>
+      <a href="index.html#layanan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Jenis Layanan</a>
+      <a href="index.html#panduan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Panduan</a>
+      <a href="index.html#faq" class="block px-3.5 py-2 text-sm font-semibold text-navy">FAQ</a>
+      <a href="pesanan.html#riwayat" class="block px-3.5 py-2 text-sm font-semibold text-navy">Riwayat Pesanan</a>
+    </details>
+
+    <a href="pengiriman.html" class="my-2 block rounded-lg bg-primary px-4 py-3 text-center text-white">Buat Pengiriman</a>
+    <a id="mobileAuthLink" href="login.html" class="block py-2.5">Masuk</a>
+  </div>
+</nav>
+
+<main class="min-h-[65vh] pt-10 md:pt-16">
+  <header class="mx-auto mb-6 w-[90%] max-w-3xl text-center">
+    <p class="label">START YOUR DELIVERY</p>
+    <h1 class="title">Buat Pengiriman</h1>
+    <p class="desc mx-auto max-w-xl">Lengkapi data pengiriman, pilih kendaraan, lalu periksa ringkasan pesananmu.</p>
+  </header>
+
+  <section id="pesan" class="bg-[#F1F5F9] py-8 md:py-14">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-8 lg:px-10">
+
+      <!-- FORM -->
+      <form id="orderForm" class="rounded-3xl border border-slate-100 bg-white p-5 shadow-card md:p-9">
+
+        <section class="mb-6 border-b border-slate-100 pb-6 md:mb-8 md:pb-8">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">01</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Informasi Pengiriman</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Masukkan alamat asal dan tujuan.</p>
+            </div>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="lbl">
+              Alamat Penjemputan
+              <input id="pickup" type="text" class="input" placeholder="Masukkan alamat penjemputan" required>
+            </label>
+            <label class="lbl">
+              Alamat Tujuan
+              <input id="destination" type="text" class="input" placeholder="Masukkan alamat tujuan" required>
+            </label>
+            <label class="lbl">
+              Jenis Barang
+              <select id="packageType" class="input" required>
+                <option value="">Pilih jenis barang</option>
+                <option value="Dokumen">Dokumen</option>
+                <option value="Makanan">Makanan</option>
+                <option value="Pakaian">Pakaian</option>
+                <option value="Elektronik">Elektronik</option>
+                <option value="Perlengkapan Rumah">Perlengkapan Rumah</option>
+                <option value="Lainnya">Barang lainnya</option>
+              </select>
+            </label>
+            <label id="customPackageWrapper" class="lbl hidden">
+              Tuliskan Jenis Barang
+              <input id="customPackage" type="text" class="input" placeholder="Contoh: perlengkapan olahraga">
+            </label>
+          </div>
+        </section>
+
+        <section class="mb-6 border-b border-slate-100 pb-6 md:mb-8 md:pb-8">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">02</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Informasi Pengirim</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Data orang yang mengirim barang.</p>
+            </div>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="lbl">
+              Nama Pengirim
+              <input id="sender" type="text" class="input" placeholder="Nama lengkap" required>
+            </label>
+            <label class="lbl">
+              Nomor HP Pengirim
+              <input id="senderPhone" type="tel" pattern="[0-9]{9,15}" title="Masukkan 9-15 digit angka" class="input" placeholder="08xxxxxxxxxx" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="mb-6 border-b border-slate-100 pb-6 md:mb-8 md:pb-8">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">03</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Informasi Penerima</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Data orang yang menerima barang.</p>
+            </div>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2">
+            <label class="lbl">
+              Nama Penerima
+              <input id="receiver" type="text" class="input" placeholder="Nama lengkap" required>
+            </label>
+            <label class="lbl">
+              Nomor HP Penerima
+              <input id="receiverPhone" type="tel" pattern="[0-9]{9,15}" title="Masukkan 9-15 digit angka" class="input" placeholder="08xxxxxxxxxx" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="mb-6 border-b border-slate-100 pb-6 md:mb-8 md:pb-8">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">04</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Pilih Kendaraan</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Tentukan kendaraan sesuai kebutuhan pengiriman.</p>
+            </div>
+          </div>
+          <div id="vehicleOptions" class="grid gap-4 sm:grid-cols-2"></div>
+        </section>
+
+        <section class="mb-6 border-b border-slate-100 pb-6 md:mb-8 md:pb-8">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">05</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Pilih Layanan</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Tentukan layanan pengiriman sesuai kebutuhan.</p>
+            </div>
+          </div>
+          <div id="serviceOptions" class="grid gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <section class="mb-0">
+          <div class="mb-5 flex items-center gap-3.5">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pale font-extrabold text-primary">06</span>
+            <div>
+              <h2 class="text-base font-extrabold text-navy md:text-lg">Metode Pembayaran</h2>
+              <p class="mt-0.5 text-xs text-slate-400 md:text-sm">Pilih metode pembayaran.</p>
+            </div>
+          </div>
+          <select id="payment" class="input" required>
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+          </select>
+        </section>
+
+        <div class="mt-6 flex flex-col gap-2 rounded-2xl bg-pale p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:mt-8 md:p-6">
+          <div>
+            <h3 class="font-bold text-navy">Estimasi Biaya Pengiriman</h3>
+            <p class="mt-1 text-xs text-slate-500">Tarif tetap berdasarkan kendaraan dan layanan.</p>
+          </div>
+          <p id="estimate" class="whitespace-nowrap text-2xl font-extrabold text-primary md:text-3xl"></p>
+        </div>
+
+        <button type="submit" class="mt-6 w-full rounded-xl bg-primary py-4 font-bold text-white hover:bg-dark">
+          Lihat Ringkasan Pesanan
+        </button>
+      </form>
+
+      <!-- RINGKASAN (isi diganti struk setelah konfirmasi) -->
+      <div id="orderPreview" class="mt-6 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-card md:mt-8 md:p-8">
+        <h2 class="text-xl font-extrabold text-navy md:text-2xl">Ringkasan Pesanan</h2>
+        <p class="mt-2 text-sm text-slate-500">Periksa kembali sebelum mengonfirmasi.</p>
+        <div id="previewContent" class="mt-6"></div>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <button id="confirmOrder" type="button" class="flex-1 rounded-xl bg-primary py-3 font-bold text-white hover:bg-dark">Konfirmasi Pesanan</button>
+          <button id="editOrder" type="button" class="flex-1 rounded-xl border border-slate-300 py-3 font-bold hover:bg-slate-50">Ubah Pesanan</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-navy pb-5 pt-12 text-sm leading-relaxed text-[#C6D8E8]">
+  <div class="mx-auto grid w-[90%] max-w-6xl gap-7 md:grid-cols-3 md:gap-9">
+    <div>
+      <h2 class="font-head text-2xl font-extrabold text-white">LALA<span class="text-[#A7D7FA]">SEND.</span></h2>
+      <p class="mt-3">Solusi pengiriman barang yang mudah, praktis, dan fleksibel.</p>
+    </div>
+    <div>
+      <h3 class="mb-4 text-base font-extrabold text-white">Navigasi</h3>
+      <div class="grid gap-2">
+        <a href="index.html" class="hover:text-white">Beranda</a>
+        <a href="index.html#kendaraan" class="hover:text-white">Kendaraan</a>
+        <a href="index.html#layanan" class="hover:text-white">Layanan</a>
+        <a href="pengiriman.html" class="hover:text-white">Buat Pengiriman</a>
+        <a href="pesanan.html#riwayat" class="hover:text-white">Riwayat Pesanan</a>
+      </div>
+    </div>
+    <div>
+      <h3 class="mb-4 text-base font-extrabold text-white">Customer Care</h3>
+      <div class="grid gap-2">
+        <a href="https://wa.me/6285719385481" target="_blank" rel="noopener" class="hover:text-white">WhatsApp: 0857-1938-5481</a>
+        <a href="mailto:sellamaria178@gmail.com" class="hover:text-white">sellamaria178@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="mx-auto mt-9 w-[90%] max-w-6xl border-t border-white/10 pt-4 text-center text-xs text-[#AFC4D8]">
+    © 2026 LALA SEND. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

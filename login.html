@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk | LALA SEND</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-ink">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+  <div class="mx-auto flex min-h-[72px] w-[92%] max-w-6xl items-center justify-between gap-3">
+    <a href="index.html" class="flex shrink-0 items-center gap-2.5 font-head text-xl font-extrabold tracking-tight text-primary">
+      <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-base text-white">LS</span>
+      <span>LALA<span class="text-navy">SEND.</span></span>
+    </a>
+
+    <div id="desktopMenu" class="hidden items-center gap-6 md:flex">
+      <a href="index.html" class="text-sm font-bold text-navy hover:text-primary">Beranda</a>
+      <a href="index.html#partner" class="text-sm font-bold text-navy hover:text-primary">Tentang</a>
+
+      <details class="relative">
+        <summary class="cursor-pointer list-none text-sm font-bold text-navy hover:text-primary">
+          Layanan <span class="ml-1 text-primary">⌄</span>
+        </summary>
+        <div class="absolute -left-4 top-10 grid min-w-[200px] gap-1 rounded-xl border border-line bg-white p-2 shadow-xl">
+          <a href="index.html#kendaraan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Pilihan Kendaraan</a>
+          <a href="index.html#barang" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Jenis Barang</a>
+          <a href="index.html#layanan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Jenis Layanan</a>
+          <a href="index.html#panduan" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Panduan</a>
+          <a href="index.html#faq" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">FAQ</a>
+          <a href="pesanan.html#riwayat" class="rounded-lg px-3 py-2 text-sm text-ink hover:bg-pale hover:text-primary">Riwayat Pesanan</a>
+        </div>
+      </details>
+
+      <a href="pengiriman.html" class="whitespace-nowrap rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-dark">
+        Buat Pengiriman
+      </a>
+      <a id="authLink" href="login.html" class="text-sm font-bold text-navy hover:text-primary">Masuk</a>
+    </div>
+
+    <button id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false"
+      class="flex h-10 w-10 shrink-0 flex-col justify-center gap-1.5 rounded-lg bg-pale p-2 md:hidden">
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+      <span class="h-0.5 w-full rounded bg-navy"></span>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden border-t border-line bg-white px-5 pb-5 pt-3 text-sm font-bold text-navy md:hidden">
+    <a href="index.html" class="block py-2.5">Beranda</a>
+    <a href="index.html#partner" class="block py-2.5">Tentang Kami</a>
+
+    <details>
+      <summary class="cursor-pointer list-none py-2.5 font-extrabold">Layanan</summary>
+      <a href="index.html#kendaraan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Pilihan Kendaraan</a>
+      <a href="index.html#barang" class="block px-3.5 py-2 text-sm font-semibold text-navy">Jenis Barang</a>
+      <a href="index.html#layanan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Jenis Layanan</a>
+      <a href="index.html#panduan" class="block px-3.5 py-2 text-sm font-semibold text-navy">Panduan</a>
+      <a href="index.html#faq" class="block px-3.5 py-2 text-sm font-semibold text-navy">FAQ</a>
+      <a href="pesanan.html#riwayat" class="block px-3.5 py-2 text-sm font-semibold text-navy">Riwayat Pesanan</a>
+    </details>
+
+    <a href="pengiriman.html" class="my-2 block rounded-lg bg-primary px-4 py-3 text-center text-white">Buat Pengiriman</a>
+    <a id="mobileAuthLink" href="login.html" class="block py-2.5">Masuk</a>
+  </div>
+</nav>
+
+<main class="flex min-h-[75vh] items-center justify-center bg-[#F3F7FB] px-4 py-10 md:py-14">
+  <section class="w-full max-w-md rounded-2xl border border-[#E5ECF3] bg-white p-6 shadow-card md:p-9">
+    <a href="index.html" class="mb-7 inline-block font-head text-2xl font-extrabold text-primary">LALA<span class="text-navy">SEND.</span></a>
+    <p class="label">WELCOME BACK</p>
+    <h1 id="loginTitle" class="font-head text-2xl font-extrabold text-navy md:text-3xl">Masuk ke Akun</h1>
+    <p id="loginDescription" class="mt-2 text-sm leading-relaxed text-muted">Masuk untuk membuat dan melihat pesanan pengirimanmu.</p>
+
+    <form id="loginForm" class="mt-5 grid gap-5">
+      <label id="nameField" class="lbl hidden">
+        Nama Lengkap
+        <input id="loginName" type="text" class="input" placeholder="Nama lengkap">
+      </label>
+      <label class="lbl">
+        Email
+        <input id="loginEmail" type="email" class="input" placeholder="nama@email.com" required>
+      </label>
+      <label class="lbl">
+        Password
+        <input id="loginPassword" type="password" class="input" placeholder="Masukkan password" required>
+      </label>
+      <button id="loginSubmit" type="submit" class="rounded-xl bg-primary py-3.5 font-extrabold text-white hover:bg-dark">Masuk</button>
+      <p id="loginMessage" class="text-xs text-red-500"></p>
+    </form>
+
+    <p class="mt-5 text-center text-sm text-muted">
+      <span id="switchText">Belum punya akun?</span>
+      <button type="button" id="switchAuth" class="font-extrabold text-primary">Daftar</button>
+    </p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
